@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>switchflow: tasks, focus and an AI assistant</title>
+<meta name="description" content="switchflow is a task app with short and long term lists, a focus timer, streaks, analytics and an AI assistant. Free to start.">
+<link rel="canonical" href="https://jgn-263.web.app/">
+<meta property="og:title" content="switchflow">
+<meta property="og:description" content="Your tasks, switched to done.">
+<meta property="og:image" content="https://jgn-263.web.app/feature-graphic-1024x500.png">
+<meta property="og:url" content="https://jgn-263.web.app/">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"switchflow","url":"https://jgn-263.web.app/","applicationCategory":"ProductivityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KES"}}</script>
+<style>
+:root{--bg:#0b0b0f;--card:#17171e;--tx:#f5f5f7;--dim:#a1a1aa;--pink:#ff2e93;--e:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+nav{position:sticky;top:0;z-index:9;background:rgba(11,11,15,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12;padding-top:env(safe-area-inset-top)}
+.w{width:min(1080px,100% - 40px);margin-inline:auto}
+nav .w{display:flex;align-items:center;gap:24px;min-height:56px;font-size:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;margin-right:auto}
+.brand img{border-radius:7px}
+nav .l{color:var(--dim)}
+.btn{display:inline-block;background:var(--pink);color:#14020b;font-weight:650;border-radius:99px;padding:13px 26px;transition:transform .25s var(--e)}
+.btn:hover{transform:scale(1.04)}
+nav .btn{padding:7px 16px}
+.more{color:var(--pink);font-weight:600;padding:13px 10px}
+header{text-align:center;padding:72px 0 0}
+h1{font-size:clamp(44px,9vw,96px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+.sub{color:var(--dim);font-size:clamp(18px,2.2vw,23px);max-width:34ch;margin:20px auto 30px}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:150px;height:74px;border:7px solid #fff;border-radius:99px;margin:0 auto 34px;position:relative}
+.sw i{position:absolute;top:6px;left:6px;width:48px;height:48px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:#fff;font:800 28px/1 sans-serif;font-style:normal;animation:flip 1s .4s var(--e) both}
+@keyframes flip{from{transform:none}to{transform:translateX(76px)}}
+.hero{display:flex;justify-content:center;align-items:flex-end;margin-top:60px}
+.ph{width:min(320px,74vw);height:auto;border-radius:34px 34px 0 0;display:block}
+.side{width:250px;opacity:.5;margin:0 -30px}
+.hero .ph:not(.side){position:relative;z-index:1;box-shadow:0 0 90px #ff2e9340}
+.story{padding:130px 0 60px}
+.story h2{text-align:center;margin-bottom:40px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .45s}
+.step h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.15}
+.step p{color:var(--dim);margin-top:14px;max-width:38ch;font-size:19px}
+.step img{display:none}
+.stick{position:sticky;top:max(80px,calc(50vh - 236px));height:472px;align-self:start}
+.stick img{position:absolute;left:50%;top:0;width:320px;height:472px;margin-left:-160px;border-radius:34px;opacity:0;transform:scale(.96);transition:opacity .5s,transform .7s var(--e)}
+.stick img.on{opacity:1;transform:none}
+.js .step:not(.on){opacity:.3}
+.plans{padding:90px 0;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:40px;text-align:left}
+.card{background:var(--card);border-radius:28px;padding:34px}
+.card b{display:block;font-size:34px;margin:6px 0 16px}
+.card ul{list-style:none;padding:0;color:var(--dim)}
+.card li{padding:9px 0;border-top:1px solid #ffffff12}
+.end{text-align:center;padding:100px 0}
+.end h2{margin-bottom:30px}
+footer{border-top:1px solid #ffffff12;padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--dim);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer span{margin-right:auto}
+.js .r{opacity:0;transform:translateY(34px);transition:opacity .8s var(--e),transform .8s var(--e)}
+.js .r.in{opacity:1;transform:none}
+@media(max-width:760px){
+ nav .l,.side,.stick{display:none}
+ .story{padding-top:90px}
+ .cols{display:block}
+ .step{min-height:0;text-align:center;align-items:center;margin-bottom:80px}
+ .js .step:not(.on){opacity:1}
+ .step img{display:block;margin-top:28px;width:min(320px,80vw);height:auto;border-radius:30px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+<script>if('IntersectionObserver' in window)document.documentElement.className='js'</script>
+</head>
+<body>
+<nav><div class="w"><a class="brand" href="#top"><img src="/icon-192.png" width="28" height="28" alt="">switchflow</a><a class="l" href="#features">Features</a><a class="l" href="#pricing">Pricing</a><a class="l" href="/login.html">Sign in</a><a class="btn" href="/index.html">Open app</a></div></nav>
+<header id="top" class="w">
+ <div class="sw" role="img" aria-label="A switch turning on"><i>✓</i></div>
+ <h1>Your tasks, switched to done.</h1>
+ <p class="sub">Lists, focus timer, streaks and an AI assistant in one calm place.</p>
+ <div class="cta"><a class="btn" href="/sign-up.html">Start free</a><a class="more" href="#features">See how it works</a></div>
+ <div class="hero r"><img class="ph side" src="/landing/s2.webp" width="600" height="884" alt=""><img class="ph" src="/landing/s1.webp" width="600" height="884" alt="switchflow home screen with today’s progress, focus timer and streak"><img class="ph side" src="/landing/s5.webp" width="600" height="884" alt=""></div>
+</header>
+<main>
+<section id="features" class="story w">
+ <h2 class="r">Everything your day needs</h2>
+ <div class="cols">
+  <div id="steps">
+   <article class="step"><h3>Lists that stay clear</h3><p>Keep short term and long term tasks apart, and see what’s pending at a glance.</p><img loading="lazy" src="/landing/s2.webp" width="600" height="884" alt="Task lists"></article>
+   <article class="step"><h3>Tell it what to do</h3><p>Ask the AI assistant to add tasks, tick them off and plan your day.</p><img loading="lazy" src="/landing/s3.webp" width="600" height="884" alt="AI assistant chat"></article>
+   <article class="step"><h3>Details, one tap away</h3><p>Add notes to any task and see when you created it.</p><img loading="lazy" src="/landing/s4.webp" width="600" height="884" alt="Task details"></article>
+   <article class="step"><h3>Watch your progress</h3><p>Streaks and charts show what you’ve finished.</p><img loading="lazy" src="/landing/s5.webp" width="600" height="884" alt="Analytics charts"></article>
+   <article class="step"><h3>Make it yours</h3><p>Choose themes and typography that suit you.</p><img loading="lazy" src="/landing/s6.webp" width="600" height="884" alt="Appearance settings"></article>
+  </div>
+  <div class="stick" aria-hidden="true"><img class="on" loading="lazy" src="/landing/s2.webp" alt=""><img loading="lazy" src="/landing/s3.webp" alt=""><img loading="lazy" src="/landing/s4.webp" alt=""><img loading="lazy" src="/landing/s5.webp" alt=""><img loading="lazy" src="/landing/s6.webp" alt=""></div>
+ </div>
+</section>
+<section id="pricing" class="plans w">
+ <h2 class="r">Start free. Upgrade when you like.</h2>
+ <div class="grid">
+  <div class="card r">Basic<b>Free</b><ul><li>Unlimited tasks</li><li>Notes and passwords</li><li>20 AI requests a day</li></ul></div>
+  <div class="card r">Business<b>KES 500 a year</b><ul><li>Chat</li><li>Full analytics and full AI</li><li>Pay with M-Pesa on the web</li></ul></div>
+ </div>
+</section>
+<section class="end w r"><h2>Flip the switch on today.</h2><a class="btn" href="/sign-up.html">Create your free account</a></section>
+</main>
+<footer><div class="w"><span>© 2027 switchflow</span><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a><a href="/delete-account.html">Delete account</a></div></footer>
+<script>
+if(document.documentElement.className==='js'){
+ const show=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}}),{threshold:.08});
+ document.querySelectorAll('.r').forEach(el=>show.observe(el));
+ const steps=[...document.querySelectorAll('.step')],shots=document.querySelectorAll('.stick img');
+ const pick=i=>{steps.forEach((s,k)=>s.classList.toggle('on',k===i));shots.forEach((s,k)=>s.classList.toggle('on',k===i))};
+ const mid=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)pick(steps.indexOf(e.target))}),{rootMargin:'-50% 0px -50% 0px'});
+ steps.forEach(s=>mid.observe(s));pick(0);
+}
+</script>
+</body>
+</html>

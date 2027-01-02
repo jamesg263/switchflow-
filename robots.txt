@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jgn-263.web.app/sitemap.xml
